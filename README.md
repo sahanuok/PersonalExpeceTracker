@@ -1,56 +1,34 @@
-# Welcome to your Expo app 👋
+# PersonalExpenceTracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native mobile application built with **Expo**, **TypeScript**, and **SQLite** for **Practical Tutorial 08 (Local Relational Storage with SQLite)** — Department of Statistics & Computer Science, University of Kelaniya.
 
-## Get started
+## Overview
 
-1. Install dependencies
+**PersonalExpenceTracker** allows users to record, view, search, filter, update, and delete daily expenses locally on their mobile device using a relational SQLite database.
 
-   ```bash
-   npm install
-   ```
+## Key Features
 
-2. Start the app
+- **SQLite Database Initialization (`SQLiteProvider`):**
+  - Automatically creates the `expenses` table (`id`, `title`, `amount`, `category`, `date`) on app startup using `db.execAsync()`.
+- **Full CRUD Operations (Parameterized Queries):**
+  - **Create:** Add new expenses with title, amount, category (`Food`, `Transport`, `Bills`, `Other`), and current date.
+  - **Read:** Display saved expenses ordered from newest to oldest.
+  - **Update:** Tap any expense card to load its details into the form and update the record.
+  - **Delete:** Remove individual expense entries cleanly by ID.
+- **Real-Time Filtering, Search & Aggregation:**
+  - Filter expenses by category (`All`, `Food`, `Transport`, `Bills`, `Other`) and search by title using SQL `WHERE` and `LIKE` clauses.
+  - Dynamically calculate category and filtered totals using SQL `SUM(amount)`.
 
-   ```bash
-   npx expo start
-   ```
+## Project Structure
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```text
+PersonalExpenceTracker/
+├── Output_Screens/          # Output UI screenshots
+├── src/
+│   ├── app/
+│   │   ├── _layout.tsx      # Root Stack layout wrapped with SQLiteProvider
+│   │   └── index.tsx        # Main Expense Tracker UI & styles
+│   └── db/
+│       └── database.ts      # Database initialization & SQLite query helpers
+├── package.json
+└── README.md
